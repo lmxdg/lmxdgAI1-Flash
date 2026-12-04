@@ -1,0 +1,24 @@
+# Modelfile for lmxdgAI1-Flash
+# Model: 0.05B (50M params) Llama architecture, English conversation
+# Usage: ollama create lmxdgAI1-Flash -f Modelfile
+
+FROM ./lmxdgAI1-Flash.gguf
+
+# Generation parameters
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.1
+PARAMETER num_ctx 256
+PARAMETER stop "Human:"
+PARAMETER stop "</s>"
+PARAMETER stop "<s>"
+
+# System prompt: define the assistant persona
+SYSTEM """You are lmxdgAI1-Flash, a small but friendly AI assistant. You answer questions and chat in clear, natural English. Keep responses helpful, polite, and concise."""
+
+# Chat template matching training format.
+# NOTE: BOS (<s>) is added automatically by the GGUF tokenizer (add_bos_token=True),
+#       so it must NOT be written here to avoid a duplicate BOS token.
+TEMPLATE """Human: {{ .Prompt }}
+Assistant: {{ .Response }}"""
